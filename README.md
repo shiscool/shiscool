@@ -1,7 +1,23 @@
-I'm an introverted, unremarkable PhD student who loves abstract things.
+<div align="center">
+  <img alt="shiscool" src="./assets/hero.svg" width="100%" />
+</div>
 
-我是一个内向、平平无奇的博士生，喜欢抽象的东西。
+<br />
 
-There's nothing much worth paying attention to, so please don't follow me.
+### About
 
-没什么特别值得关注的地方，所以别关注我啦。
+> I'm an introverted, unremarkable PhD student who loves abstract things.
+>
+> 我是一个内向、平平无奇的博士生，喜欢抽象的东西。
+>
+> There's nothing much worth paying attention to, so please don't follow me.
+>
+> 没什么特别值得关注的地方，所以别关注我啦。
+
+<sub>Focused on <strong>SPAD &amp; algorithms</strong>, <strong>SPAD image denoising</strong>, and <strong>SPAD-based DVS</strong> — always happy to connect with kindred spirits. / 研究方向为 SPAD 与算法结合、SPAD 图像降噪与 SPAD 的 DVS 研究，很乐意与同道中人交流。</sub>
+
+<br /><br />
+
+<div align="center">
+  <img alt="Gallery" src="./assets/gallery.svg" width="100%" />
+</div>

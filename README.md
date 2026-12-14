@@ -19,5 +19,5 @@
 <br /><br />
 
 <div align="center">
-  <img alt="Gallery" src="./assets/gallery.svg?v=9d85300a" width="100%" />
+  <img alt="Gallery" src="./assets/gallery.svg?v=993fcbe1" width="100%" />
 </div>

@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="shiscool" src="./assets/hero.svg?v=cc9747a4" width="100%" />
+  <img alt="shiscool" src="./assets/hero.svg?v=284928f9" width="100%" />
 </div>
 
 <br />

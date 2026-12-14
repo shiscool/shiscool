@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="shiscool" src="./assets/hero.svg" width="100%" />
+  <img alt="shiscool" src="./assets/hero.svg?v=cc9747a4" width="100%" />
 </div>
 
 <br />
@@ -19,5 +19,5 @@
 <br /><br />
 
 <div align="center">
-  <img alt="Gallery" src="./assets/gallery.svg" width="100%" />
+  <img alt="Gallery" src="./assets/gallery.svg?v=9d85300a" width="100%" />
 </div>

@@ -16,8 +16,10 @@ To add, remove, or replace images in the sliding gallery:
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
 import math
+import re
 from html import escape
 from pathlib import Path
 
@@ -27,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 GALLERY_SRC_DIR = ASSETS_DIR / "gallery"
 HERO_PHOTO_PATH = ASSETS_DIR / "hero-photo.jpg"
+README_PATH = ROOT / "README.md"
 
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -300,25 +303,71 @@ def build_gallery_svg(image_paths: list[Path]) -> str:
 """
 
 
+def natural_key(path: Path) -> list[int | str]:
+    """Sort filenames naturally so 1.jpg..9.jpg..10.jpg stay in numeric order."""
+    return [int(tok) if tok.isdigit() else tok for tok in re.split(r"(\d+)", path.name.lower())]
+
+
+def short_hash(content: str) -> str:
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()[:8]
+
+
+def update_readme_cache_busters(hero_hash: str, gallery_hash: str | None) -> None:
+    """Update ?v=<hash> query params in README.md so GitHub CDN refreshes immediately."""
+    if not README_PATH.exists():
+        return
+    original = README_PATH.read_text(encoding="utf-8")
+    updated = re.sub(
+        r"(\./assets/hero\.svg)(?:\?v=[0-9a-f]+)?",
+        rf"\1?v={hero_hash}",
+        original,
+    )
+    if gallery_hash:
+        updated = re.sub(
+            r"(\./assets/gallery\.svg)(?:\?v=[0-9a-f]+)?",
+            rf"\1?v={gallery_hash}",
+            updated,
+        )
+    if updated != original:
+        README_PATH.write_text(updated, encoding="utf-8")
+        print(f"Updated README.md cache-buster (hero={hero_hash}, gallery={gallery_hash})")
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    image_paths = sorted(
-        p for p in GALLERY_SRC_DIR.iterdir()
-        if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS
-    )
-    if not image_paths:
-        raise SystemExit(f"No supported images found in {GALLERY_SRC_DIR}")
 
+    hero_svg = build_hero_svg()
     hero_out = ASSETS_DIR / "hero.svg"
-    hero_out.write_text(build_hero_svg(), encoding="utf-8")
+    hero_out.write_text(hero_svg, encoding="utf-8")
+    hero_hash = short_hash(hero_svg)
 
-    gallery_out = ASSETS_DIR / "gallery.svg"
-    gallery_out.write_text(build_gallery_svg(image_paths), encoding="utf-8")
+    image_paths: list[Path] = []
+    if GALLERY_SRC_DIR.exists():
+        image_paths = sorted(
+            (
+                p for p in GALLERY_SRC_DIR.iterdir()
+                if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS
+            ),
+            key=natural_key,
+        )
 
-    print(
-        f"Generated hero.svg ({hero_out.stat().st_size // 1024}KB) and "
-        f"gallery.svg ({gallery_out.stat().st_size // 1024}KB, {len(image_paths)} images)"
-    )
+    gallery_hash: str | None = None
+    if image_paths:
+        gallery_svg = build_gallery_svg(image_paths)
+        gallery_out = ASSETS_DIR / "gallery.svg"
+        gallery_out.write_text(gallery_svg, encoding="utf-8")
+        gallery_hash = short_hash(gallery_svg)
+        print(
+            f"Generated hero.svg ({hero_out.stat().st_size // 1024}KB) and "
+            f"gallery.svg ({gallery_out.stat().st_size // 1024}KB, {len(image_paths)} images)"
+        )
+    else:
+        print(
+            f"Generated hero.svg ({hero_out.stat().st_size // 1024}KB); "
+            f"no images found in {GALLERY_SRC_DIR}, skipping gallery.svg."
+        )
+
+    update_readme_cache_busters(hero_hash, gallery_hash)
 
 
 if __name__ == "__main__":

@@ -171,8 +171,8 @@ def build_hero_svg() -> str:
     <g>
       <text x="48" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="46" font-weight="600" letter-spacing="-1.2" fill="{t['text_primary']}">shiscool<tspan fill="{t['accent']}">.</tspan></text>
 
-      <text x="49" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="{t['text_secondary']}">PhD Student · Single-Photon Imaging &amp; Neuromorphic Vision</text>
-      <text x="49" y="138" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif" font-size="13" font-weight="400" fill="{t['text_muted']}">SPAD 与算法结合 · 图像降噪 · DVS 视觉研究</text>
+      <text x="49" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="{t['text_secondary']}">PhD · Single-Photon Imaging &amp; Neuromorphic Vision</text>
+      <text x="49" y="138" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif" font-size="13" font-weight="400" fill="{t['text_muted']}">SPAD · 图像降噪 · DVS</text>
     </g>
   </g>
 

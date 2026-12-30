@@ -21,4 +21,3 @@
 <div align="center">
   <img alt="Gallery" src="./assets/gallery.svg?v=993fcbe1" width="100%" />
 </div>
-![Uploading 图片.png…]()

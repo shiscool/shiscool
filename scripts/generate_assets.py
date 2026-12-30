@@ -8,7 +8,7 @@ Generate minimalist light-theme SVG assets for shiscool's GitHub Profile:
      all images inside assets/gallery/.
 
 To add, remove, or replace images in the sliding gallery:
-  Place images (.jpg/.jpeg/.png/.webp) inside assets/gallery/ (prefix with
+  Place images (.jpg/.jpeg/.png/.webp/.gif) inside assets/gallery/ (prefix with
   01_, 02_, ... to control order) and run this script — or simply upload them
   directly on GitHub, where GitHub Actions rebuilds assets/gallery.svg automatically.
 """
@@ -31,7 +31,7 @@ GALLERY_SRC_DIR = ASSETS_DIR / "gallery"
 HERO_PHOTO_PATH = ASSETS_DIR / "hero-photo.jpg"
 README_PATH = ROOT / "README.md"
 
-SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
 THEME = {
     "surface": "#F8FAFC",
@@ -182,7 +182,11 @@ def build_hero_svg() -> str:
 
 
 def encode_gallery_image(path: Path, target_w: int = 384, target_h: int = 384) -> str:
-    """Center-crop cleanly (trimming tiny source border artifacts) and encode to base64 JPEG."""
+    """Preserve GIF animation and center-crop still images as JPEG."""
+    if path.suffix.lower() == ".gif":
+        b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+        return f"data:image/gif;base64,{b64}"
+
     with Image.open(path) as img:
         img = ImageOps.exif_transpose(img).convert("RGB")
         iw, ih = img.size
